@@ -13,7 +13,7 @@ servidor.use(cors());
 //Obtenemos el puerto de las variables de entorno
 const puerto = Number(process.env.PORT);
 //enlazamos el servidor con los archillos del frontend con el fin de mostrarlos en pantalla al entrar por el servidor
-servidor.use(express.static("./front"));
+//servidor.use(express.static("./front")); aqui no lo enlazamos porque no tenemos el front-end para enlazar de momento
 
 //Creamos la ruta para obtener todos los artículos del blog
 servidor.get("/articulos", (peticion, respuesta) => {
