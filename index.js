@@ -1,6 +1,6 @@
 import express from "express"; 
 //para establecer la conexión con mongoDB desde lo que hemos contruido en gestionar_datos  (conectarla)
-import { conectar, obtenerArticulos, obtenerArticulo } from "./gestionar_datos.js";
+import {obtenerArticulos, obtenerArticulo } from "./gestionar_datos.js";
 //añadidmos la funcion de obtenerarticulos para que lo enlace con la info de gestionar datos
 import cors from "cors";
 
@@ -59,6 +59,8 @@ servidor.listen(4000, () => {
     */
 
 //Conectamos con MongoDB antes de arrancar el servidor
+
+/* cambios para el vercel
 conectar()
 .then(() => {
     console.log("Conexión correcta");
@@ -76,4 +78,11 @@ conectar()
 .catch(error => {
     console.log("Error al conectar o consultar MongoDB:", error);
 });
+*/
+//Arrancamos el servidor
+servidor.listen(puerto, () => {
+    console.log("Servidor funcionando");
+});
 
+//Exportamos el servidor para Vercel
+export default servidor;
